@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  OBSIDIAN GLASS · tier1 · quote · LEAD-WORD ZOOM
+  Full-frame obsidian takeover. The uppercase lead word appears at 2.3x, keeps pushing to 2.44x
+  while it is spoken, then shrinks to size in 12f; the italic amber line below is PUSHED in
+  group by group (0.5em, 2f fade) — shotcraft lead-word-zoom-assemble.
+  Slots: lead (~12), line (~28, groups split by "|"), footer (~32).
+  Cues: lead at 0.02s, shrink at 0.55s, groups at data-push-times (default 0.7, 1.1, 1.5).
+  Set data-push-times="..." on the root to the spoken times of each group (seconds from card start).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #og-t1-lead {
+        position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+        display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        background: radial-gradient(circle at 50% 44%, var(--bg-raise) 0%, var(--bg) 68%, var(--bg-deep) 100%);
+      }
+      #og-t1-lead .ring { position: absolute; width: 900px; height: 900px; left: 90px; top: 510px; pointer-events: none; }
+      #og-t1-lead .stack { display: flex; flex-direction: column; align-items: center; gap: 20px; z-index: 2; padding: 0 76px; }
+      #og-t1-lead .lead { font-family: var(--font-display); font-weight: 900; font-size: 62px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg); white-space: nowrap; }
+      #og-t1-lead .line { font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: 76px; line-height: 1.12; color: var(--accent); }
+      #og-t1-lead .w { display: inline-block; }
+      #og-t1-lead .footer { position: absolute; bottom: 130px; font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.22em; color: var(--muted); opacity: 0.78; }
+    </style>
+  </head>
+  <body>
+    <div id="og-t1-lead" data-composition-id="og-t1-lead" data-start="0" data-width="1080" data-height="1920" data-push-times="0.7,1.14,1.54">
+      <svg class="ring" viewBox="0 0 1080 1080" aria-hidden="true">
+        <circle cx="540" cy="540" r="340" fill="none" style="stroke: rgba(var(--accent-rgb), 0.09)" stroke-width="1.5" />
+        <line x1="180" y1="540" x2="900" y2="540" style="stroke: rgba(var(--fg-rgb), 0.05)" stroke-width="1" />
+      </svg>
+      <div class="stack">
+        <div class="lead" data-slot="lead">CHƯA CHẮC</div>
+        <div class="line" data-slot="line">đã là|lựa chọn|đúng.</div>
+      </div>
+      <div class="footer" data-slot="footer">CỐ CHẤP HAY KỶ LUẬT</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const ROOT = document.getElementById("og-t1-lead");
+        const F = 1 / 30;
+        const lineEl = ROOT.querySelector(".line");
+        const parts = lineEl.textContent.split("|").map((s) => s.trim()).filter(Boolean);
+        lineEl.textContent = "";
+        parts.forEach((p, i) => {
+          if (i) lineEl.appendChild(document.createTextNode(" "));
+          const s = document.createElement("span");
+          s.className = "w";
+          s.textContent = p;
+          lineEl.appendChild(s);
+        });
+        const groups = [...lineEl.querySelectorAll(".w")];
+        const times = (ROOT.dataset.pushTimes || "").split(",").map(Number).filter((n) => !isNaN(n));
+        const lead = ROOT.querySelector(".lead");
+        const fs = parseFloat(getComputedStyle(lineEl).fontSize) || 76;
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(ROOT, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0);
+        tl.set(groups, { opacity: 0 }, 0);
+        tl.fromTo(lead, { scale: 2.3, opacity: 0, filter: "blur(8px)" }, { scale: 2.3, opacity: 1, filter: "blur(0px)", duration: 6 * F, ease: "power2.out" }, 0.02);
+        tl.to(lead, { scale: 2.44, duration: 0.33, ease: "power2.out" }, 0.22); // still coming at the viewer
+        tl.to(lead, { scale: 1, duration: 12 * F, ease: "expo.inOut" }, 0.55);
+        groups.forEach((el, i) => {
+          const t = times[i] ?? 0.7 + i * 0.4;
+          tl.fromTo(el, { x: 0.5 * fs }, { x: 0, duration: 12 * F, ease: "power3.out" }, t);
+          tl.to(el, { opacity: 1, duration: 2 * F, ease: "none" }, t); // pushed into its slot, not faded in
+        });
+        tl.set({}, {}, 2.2);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["og-t1-lead"] = tl;
+      })();
+    </script>
+  </body>
+</html>

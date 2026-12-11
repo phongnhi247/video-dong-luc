@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  OBSIDIAN GLASS · tier1 · quote · END CARD
+  Full-frame scrim over the footage for the closing line. Two italic serif lines rise out of
+  focus group by group (shotcraft blur-slide: one progress for y/blur/opacity, 4f stagger);
+  the second line starts before the first settles so they read as one sentence.
+  Hairline draws, mono sub (save / follow prompt) follows.
+  Slots: line1 (~22, groups by "|"), line2 (~22, groups by "|"), sub (~36).
+  Cues: line1 0.10s, line2 0.45s, rule 1.0s, sub 1.15s.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #og-t1-end {
+        position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+        display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        background: radial-gradient(circle at 50% 45%, rgba(var(--bg-rgb), 0.74) 0%, rgba(var(--bg-rgb), 0.9) 76%);
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      }
+      #og-t1-end .ring { position: absolute; width: 940px; height: 940px; left: 70px; top: 490px; pointer-events: none; }
+      #og-t1-end .stack { display: flex; flex-direction: column; align-items: center; gap: 24px; z-index: 2; padding: 0 76px; }
+      #og-t1-end .l1, #og-t1-end .l2 { font-family: var(--font-serif); font-style: italic; font-weight: 700; line-height: 1.12; }
+      #og-t1-end .l1 { font-size: 86px; color: var(--fg); }
+      #og-t1-end .l2 { font-size: 92px; color: var(--accent); }
+      #og-t1-end .w { display: inline-block; }
+      #og-t1-end .rule { width: 220px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+      #og-t1-end .sub { font-family: var(--font-mono); font-weight: 700; font-size: 24px; letter-spacing: var(--track-mono); text-transform: uppercase; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div id="og-t1-end" data-composition-id="og-t1-end" data-start="0" data-width="1080" data-height="1920">
+      <svg class="ring" viewBox="0 0 1080 1080" aria-hidden="true">
+        <circle cx="540" cy="540" r="380" fill="none" style="stroke: rgba(var(--accent-rgb), 0.12)" stroke-width="1.5" />
+        <circle cx="540" cy="540" r="470" fill="none" style="stroke: rgba(var(--fg-rgb), 0.06)" stroke-width="1" />
+      </svg>
+      <div class="stack">
+        <div class="l1" data-slot="line1">Đừng chỉ|chịu đựng.</div>
+        <div class="l2" data-slot="line2">Hãy biết|lựa chọn.</div>
+        <div class="rule"></div>
+        <div class="sub" data-slot="sub">LƯU LẠI KHI THẤY MÌNH ĐANG CỐ QUÁ</div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const ROOT = document.getElementById("og-t1-end");
+        const F = 1 / 30;
+        function groups(el) {
+          const parts = el.textContent.split("|").map((s) => s.trim()).filter(Boolean);
+          el.textContent = "";
+          parts.forEach((p, i) => {
+            if (i) el.appendChild(document.createTextNode(" "));
+            const s = document.createElement("span");
+            s.className = "w";
+            s.textContent = p;
+            el.appendChild(s);
+          });
+          return [...el.querySelectorAll(".w")];
+        }
+        const tl = gsap.timeline({ paused: true });
+        function blurSlide(els, t0) {
+          els.forEach((el, i) => {
+            const fs = parseFloat(getComputedStyle(el).fontSize) || 86;
+            tl.fromTo(el, { opacity: 0, y: 0.38 * fs, filter: `blur(${Math.round(fs * 0.1)}px)` },
+              { opacity: 1, y: 0, filter: "blur(0px)", duration: 22 * F, ease: "power4.out" }, t0 + i * 4 * F);
+          });
+        }
+        tl.fromTo(ROOT, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+        blurSlide(groups(ROOT.querySelector(".l1")), 0.1);
+        blurSlide(groups(ROOT.querySelector(".l2")), 0.45);
+        tl.from(ROOT.querySelector(".rule"), { scaleX: 0, duration: 0.4, ease: "expo.out" }, 1.0);
+        tl.from(ROOT.querySelector(".sub"), { y: 14, opacity: 0, duration: 0.4, ease: "power2.out" }, 1.15);
+        tl.set({}, {}, 3.5);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["og-t1-end"] = tl;
+      })();
+    </script>
+  </body>
+</html>

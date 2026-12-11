@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  OBSIDIAN GLASS · tier1 · thesis · RISO HIT
+  Full-frame crimson takeover. One italic serif word slams in (8f ease-in); on the hit frame
+  it splits into two ink plates (warn + cool) that shake with a damped cosine, then HARD-snap
+  into register with a 4f pulse (shotcraft riso-print-hits). Hairline + mono sub follow.
+  Use at most 1-2 times per video, on the emotional peak word.
+  Slots: word (~12), sub (~36), footer (~32).
+  Cues: hit at 0.40s (place on the spoken word), snap at 0.84s. Total ~1.2s; holds after.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #og-t1-riso {
+        position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+        display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        background: radial-gradient(circle at 50% 44%, rgba(var(--warn-rgb), 0.12) 0%, var(--bg) 64%, var(--bg-deep) 100%);
+      }
+      #og-t1-riso .ring { position: absolute; width: 900px; height: 900px; left: 90px; top: 510px; pointer-events: none; }
+      #og-t1-riso .stack { display: flex; flex-direction: column; align-items: center; gap: 22px; z-index: 2; }
+      #og-t1-riso .wrap { position: relative; display: inline-block; }
+      #og-t1-riso .word, #og-t1-riso .plate {
+        font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: 112px; line-height: 1.12; white-space: nowrap;
+      }
+      #og-t1-riso .word { color: var(--warn); }
+      #og-t1-riso .plate { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; pointer-events: none; }
+      #og-t1-riso .plate.a { color: var(--warn); }
+      #og-t1-riso .plate.b { color: var(--cool); }
+      #og-t1-riso .rule { width: 220px; height: 2px; background: linear-gradient(90deg, transparent, var(--warn), transparent); }
+      #og-t1-riso .sub { font-family: var(--font-mono); font-weight: 700; font-size: 24px; letter-spacing: var(--track-mono); text-transform: uppercase; color: var(--fg); }
+      #og-t1-riso .footer { position: absolute; bottom: 130px; font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.22em; color: var(--muted); opacity: 0.78; }
+    </style>
+  </head>
+  <body>
+    <div id="og-t1-riso" data-composition-id="og-t1-riso" data-start="0" data-width="1080" data-height="1920">
+      <svg class="ring" viewBox="0 0 1080 1080" aria-hidden="true">
+        <circle cx="540" cy="540" r="360" fill="none" style="stroke: rgba(var(--warn-rgb), 0.1)" stroke-width="1.5" stroke-dasharray="10 14" />
+        <circle cx="540" cy="540" r="460" fill="none" style="stroke: rgba(var(--fg-rgb), 0.05)" stroke-width="1" />
+      </svg>
+      <div class="stack">
+        <div class="wrap">
+          <div class="word" data-slot="word">Kiệt sức.</div>
+          <div class="plate a"></div>
+          <div class="plate b"></div>
+        </div>
+        <div class="rule"></div>
+        <div class="sub" data-slot="sub">KHI NỖ LỰC KHÔNG ĐI CÙNG TIẾN BỘ</div>
+      </div>
+      <div class="footer" data-slot="footer">CỐ CHẤP HAY KỶ LUẬT</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const ROOT = document.getElementById("og-t1-riso");
+        const F = 1 / 30;
+        const HIT = 0.4;
+        const SNAP = 0.84;
+        const word = ROOT.querySelector(".word");
+        const plates = [...ROOT.querySelectorAll(".plate")];
+        plates.forEach((p) => (p.textContent = word.textContent)); // plates mirror the slot text
+        const wrap = ROOT.querySelector(".wrap");
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(ROOT, { opacity: 0 }, { opacity: 1, duration: 0.14, ease: "power2.out" }, 0);
+        // slam: 8f ease-in, split on the same frame it lands
+        tl.fromTo(wrap, { y: -420, scale: 1.3, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 8 * F, ease: "power2.in" }, HIT - 8 * F);
+        tl.set(word, { opacity: 0 }, HIT);
+        tl.set(plates, { opacity: 0.95 }, HIT);
+        const riso = { t: 0 };
+        tl.to(riso, {
+          t: SNAP - HIT, duration: SNAP - HIT, ease: "none",
+          onUpdate: () => {
+            const f = riso.t * 30;
+            const k = Math.cos((2 * Math.PI * f) / 7) * Math.exp(-f / 9); // damped, mostly horizontal
+            gsap.set(plates[0], { x: 20 * k, y: 7 * k });
+            gsap.set(plates[1], { x: -20 * k, y: -7 * k });
+          },
+        }, HIT);
+        tl.fromTo(ROOT, { scale: 1.012 }, { scale: 1, duration: 10 * F, ease: "power2.out" }, HIT); // page jolt
+        // register is a hard cut, not an ease
+        tl.set(plates, { opacity: 0, x: 0, y: 0 }, SNAP);
+        tl.set(word, { opacity: 1 }, SNAP);
+        tl.fromTo(wrap, { scale: 1.03 }, { scale: 1, duration: 4 * F, ease: "power2.out" }, SNAP);
+        tl.from(ROOT.querySelector(".rule"), { scaleX: 0, duration: 0.3, ease: "expo.out" }, HIT + 0.1);
+        tl.from(ROOT.querySelector(".sub"), { y: 12, opacity: 0, duration: 0.24, ease: "power3.out" }, HIT + 0.16);
+        tl.to(ROOT.querySelector(".ring"), { rotation: 14, duration: 1.4, ease: "none" }, 0);
+        tl.set({}, {}, 2);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["og-t1-riso"] = tl;
+      })();
+    </script>
+  </body>
+</html>

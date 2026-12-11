@@ -1,0 +1,153 @@
+{
+  "$schema": "../registry.schema.json",
+  "id": "obsidian-glass",
+  "name": "Obsidian Glass Reels",
+  "number": "03",
+  "status": "draft",
+  "canvas": { "width": 1080, "height": 1920, "notes": "Vertical only (Reels / Shorts). Unlike styles 01-02, cards are 1080x1920." },
+  "inspiration": "Built from a Vietnamese motivation Reel 'Kỷ luật không phải cố chấp' (11/12/2026) after a motion pass with video-shotcraft shot recipes (Apache-2.0): blur-slide, marker-underline-title, riso-print-hits, lead-word-zoom-assemble, chip single-select, vertical-word-roll-blur-cycle.",
+  "summary": "Dark frosted-glass cards over real gym / street footage for vertical motivation and habit talking-heads. Each card carries one recipe-driven motion beat timed to a spoken word.",
+  "palette": {
+    "bg": "#0B0E14",
+    "fg": "#F4F0E8",
+    "accent": "#F2B544",
+    "warn": "#F43F5E",
+    "cool": "#38BDF8",
+    "ok": "#34D399",
+    "notes": "Obsidian base, warm cream text, amber for the choice/answer, red for warnings and struck ideas, sky as the second riso plate, emerald for recovery. Mirrored in tokens.css."
+  },
+  "fonts": {
+    "display": "Montserrat",
+    "body": "Fraunces",
+    "mono": "Space Mono",
+    "notes": "Montserrat 800-900 uppercase headlines; Fraunces italic 700 for the emotional phrase; Space Mono 700 tags with 0.18em tracking. Banned: Inter, Roboto, Playfair Display, Syne."
+  },
+  "motion": "Recipe-driven: one progress for y/blur/opacity (power4.out), 4f word stagger, 10f marker draws, 8f ease-in slams with a hard snap, sine press bounces of 0.04, reel rolls eased 0.7*outQuint + 0.3*outBack. Every key action is a cue timed to a spoken word.",
+  "transitions": "Tier2 cards enter from above (y -22, scale 0.96, power3.out, 0.32s). Tier1 takeovers cut in with a 0.12-0.45s fade. No stepped or looping motion.",
+  "cards": [
+    {
+      "id": "obsidian-glass.t2.label.blur-slide",
+      "tier": "tier2",
+      "purpose": "label",
+      "treatment": "blur-slide",
+      "file": "cards/tier2/t2-label-blur-slide.html",
+      "slots": [
+        { "name": "tag", "type": "text", "maxChars": 28 },
+        { "name": "headline", "type": "text", "maxChars": 40, "notes": "word groups split by |; last group painted accent when data-accent-last=true" }
+      ],
+      "cues": { "words": 0.18 },
+      "duration": { "min": 3, "max": 6 },
+      "preview": { "mp4": "preview/obsidian-glass.t2.label.blur-slide.mp4", "poster": "preview/obsidian-glass.t2.label.blur-slide.png" }
+    },
+    {
+      "id": "obsidian-glass.t2.label.marker",
+      "tier": "tier2",
+      "purpose": "label",
+      "treatment": "marker-underline",
+      "file": "cards/tier2/t2-label-marker.html",
+      "slots": [
+        { "name": "tag", "type": "text", "maxChars": 24 },
+        { "name": "lead", "type": "text", "maxChars": 20 },
+        { "name": "marked", "type": "text", "maxChars": 24 }
+      ],
+      "cues": { "text": 0.18, "marker": 1.2 },
+      "duration": { "min": 3, "max": 6 },
+      "preview": { "mp4": "preview/obsidian-glass.t2.label.marker.mp4", "poster": "preview/obsidian-glass.t2.label.marker.png" }
+    },
+    {
+      "id": "obsidian-glass.t2.definition.strike",
+      "tier": "tier2",
+      "purpose": "definition",
+      "treatment": "marker-strike",
+      "file": "cards/tier2/t2-definition-strike.html",
+      "slots": [
+        { "name": "tag", "type": "text", "maxChars": 16 },
+        { "name": "lead", "type": "text", "maxChars": 14 },
+        { "name": "struck", "type": "text", "maxChars": 22 }
+      ],
+      "cues": { "strike": 1.0 },
+      "duration": { "min": 2.5, "max": 5 },
+      "preview": { "mp4": "preview/obsidian-glass.t2.definition.strike.mp4", "poster": "preview/obsidian-glass.t2.definition.strike.png" }
+    },
+    {
+      "id": "obsidian-glass.t2.list.chip-select",
+      "tier": "tier2",
+      "purpose": "list",
+      "treatment": "chip-select",
+      "file": "cards/tier2/t2-list-chip-select.html",
+      "slots": [
+        { "name": "tag", "type": "text", "maxChars": 20 },
+        { "name": "optionA", "type": "text", "maxChars": 16 },
+        { "name": "joiner", "type": "text", "maxChars": 4 },
+        { "name": "optionB", "type": "text", "maxChars": 22 }
+      ],
+      "options": { "data-select": ["b", "both"] },
+      "cues": { "b": { "pressB": 1.6 }, "both": { "pressA": 1.0, "pressB": 1.7 } },
+      "duration": { "min": 3, "max": 6 },
+      "preview": { "mp4": "preview/obsidian-glass.t2.list.chip-select.mp4", "poster": "preview/obsidian-glass.t2.list.chip-select.png" }
+    },
+    {
+      "id": "obsidian-glass.t2.label.word-roll",
+      "tier": "tier2",
+      "purpose": "label",
+      "treatment": "word-roll",
+      "file": "cards/tier2/t2-label-word-roll.html",
+      "slots": [
+        { "name": "tag", "type": "text", "maxChars": 22 },
+        { "name": "tagAfter", "type": "text", "maxChars": 22, "notes": "optional; empty keeps the first tag" },
+        { "name": "from", "type": "text", "maxChars": 20 },
+        { "name": "to", "type": "text", "maxChars": 20 }
+      ],
+      "cues": { "tagSwap": 1.6, "roll": 2.4 },
+      "duration": { "min": 3.5, "max": 6 },
+      "preview": { "mp4": "preview/obsidian-glass.t2.label.word-roll.mp4", "poster": "preview/obsidian-glass.t2.label.word-roll.png" }
+    },
+    {
+      "id": "obsidian-glass.t1.thesis.riso-hit",
+      "tier": "tier1",
+      "purpose": "thesis",
+      "treatment": "riso-hit",
+      "file": "cards/tier1/t1-thesis-riso-hit.html",
+      "slots": [
+        { "name": "word", "type": "text", "maxChars": 12 },
+        { "name": "sub", "type": "text", "maxChars": 36 },
+        { "name": "footer", "type": "text", "maxChars": 32 }
+      ],
+      "cues": { "hit": 0.4, "snap": 0.84 },
+      "duration": { "min": 1.1, "max": 2.5 },
+      "notes": "Max 1-2 per video, on the emotional peak word.",
+      "preview": { "mp4": "preview/obsidian-glass.t1.thesis.riso-hit.mp4", "poster": "preview/obsidian-glass.t1.thesis.riso-hit.png" }
+    },
+    {
+      "id": "obsidian-glass.t1.quote.lead-zoom",
+      "tier": "tier1",
+      "purpose": "quote",
+      "treatment": "lead-word-zoom",
+      "file": "cards/tier1/t1-quote-lead-zoom.html",
+      "slots": [
+        { "name": "lead", "type": "text", "maxChars": 12 },
+        { "name": "line", "type": "text", "maxChars": 28, "notes": "word groups split by |" },
+        { "name": "footer", "type": "text", "maxChars": 32 }
+      ],
+      "options": { "data-push-times": "comma-separated seconds from card start, one per line group (spoken times)" },
+      "cues": { "lead": 0.02, "shrink": 0.55, "groups": [0.7, 1.14, 1.54] },
+      "duration": { "min": 1.6, "max": 3 },
+      "preview": { "mp4": "preview/obsidian-glass.t1.quote.lead-zoom.mp4", "poster": "preview/obsidian-glass.t1.quote.lead-zoom.png" }
+    },
+    {
+      "id": "obsidian-glass.t1.quote.endcard",
+      "tier": "tier1",
+      "purpose": "quote",
+      "treatment": "endcard-blur-slide",
+      "file": "cards/tier1/t1-quote-endcard.html",
+      "slots": [
+        { "name": "line1", "type": "text", "maxChars": 22, "notes": "word groups split by |" },
+        { "name": "line2", "type": "text", "maxChars": 22, "notes": "word groups split by |" },
+        { "name": "sub", "type": "text", "maxChars": 36 }
+      ],
+      "cues": { "line1": 0.1, "line2": 0.45, "rule": 1.0, "sub": 1.15 },
+      "duration": { "min": 3, "max": 5 },
+      "preview": { "mp4": "preview/obsidian-glass.t1.quote.endcard.mp4", "poster": "preview/obsidian-glass.t1.quote.endcard.png" }
+    }
+  ]
+}

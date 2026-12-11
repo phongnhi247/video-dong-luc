@@ -1,0 +1,54 @@
+/* ============================================================================
+   OBSIDIAN GLASS REELS — style tokens
+   Single source of palette / type / motion for every card in this style.
+   Cards reference these vars and never hardcode colors, fonts or easings.
+   Vertical 1080x1920 (Reels / Shorts). See DESIGN.md for the why.
+   ============================================================================ */
+
+/* The HyperFrames compiler embeds supported fonts by name at render time;
+   this @import is what makes standalone / browser preview show the right faces. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600..800&family=Montserrat:wght@600;800;900&family=Space+Mono:wght@400;700&display=block");
+
+:root {
+  /* palette */
+  --bg: #0b0e14;
+  --bg-rgb: 11, 14, 20;
+  --bg-deep: #07090d;
+  --bg-raise: #161b26;
+  --fg: #f4f0e8;            /* warm cream */
+  --fg-rgb: 244, 240, 232;
+  --muted: #b8b3aa;         /* warm slate */
+  --dim: #78746e;           /* unsettled reel rows */
+  --accent: #f2b544;        /* amber: the choice / the answer */
+  --accent-rgb: 242, 181, 68;
+  --warn: #f43f5e;          /* cardinal red: warning, struck ideas */
+  --warn-rgb: 244, 63, 94;
+  --cool: #38bdf8;          /* electric sky: formulas, second riso plate */
+  --cool-rgb: 56, 189, 248;
+  --ok: #34d399;            /* emerald: recovery, adjust */
+  --ok-rgb: 52, 211, 153;
+  --press: rgba(120, 128, 146, 0.5); /* the one-frame press flash */
+
+  /* glass */
+  --glass-bg: linear-gradient(165deg, rgba(24, 30, 42, 0.8) 0%, rgba(11, 14, 21, 0.74) 100%);
+  --glass-blur: blur(24px) saturate(145%);
+  --glass-border: rgba(244, 240, 232, 0.16);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 24px 56px rgba(0, 0, 0, 0.52);
+  --chip-bg: rgba(255, 255, 255, 0.04);
+  --chip-border: rgba(255, 255, 255, 0.1);
+
+  /* typography */
+  --font-display: "Montserrat", sans-serif;
+  --font-serif: "Fraunces", serif;
+  --font-mono: "Space Mono", monospace;
+  --track-tight: -0.025em;
+  --track-mono: 0.18em;
+
+  /* layout (1080x1920 safe zones) */
+  --pad-x: 56px;
+  --top-y: 148px;           /* first safe row below the platform badge zone */
+  --radius: 26px;
+  --radius-sm: 18px;
+  /* never place overlays over the face band (y 390..850) or the subtitle band (y 1360..1540) */
+}
